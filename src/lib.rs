@@ -880,7 +880,8 @@ impl RunpodClient {
                 "name": req.name.unwrap_or_default(),
                 "imageName": req.image_name.unwrap_or_default(),
                 "dockerEntrypoint": req.docker_entrypoint.unwrap_or_default(),
-                "supportPublicIp": false,
+                "dockerArgs": req.docker_args.unwrap_or_default(),
+                "supportPublicIp": req.support_public_ip.unwrap_or(false),
                 "ports": req.ports,
                 "env": req.env
                     .into_iter()
@@ -901,7 +902,8 @@ impl RunpodClient {
                     "name": req.name.unwrap_or_default(),
                     "imageName": req.image_name.unwrap_or_default(),
                     "dockerEntrypoint": req.docker_entrypoint.unwrap_or_default(),
-                    "supportPublicIp": false,
+                    "dockerArgs": req.docker_args.unwrap_or_default(),
+                    "supportPublicIp": req.support_public_ip.unwrap_or(false),
                     "ports": req.ports,
                     "containerRegistryAuthId": req.container_registry_auth_id.unwrap_or_default(),
                     "env": req.env
@@ -928,7 +930,7 @@ impl RunpodClient {
             );
         }
 
-        println!("create on demand pod payload: {}", json!(&payload.clone()));
+        // payload logged at debug level only — env vars are sensitive
 
         // Then do the request + status check, same as before...
         let response = self
@@ -2440,6 +2442,7 @@ pub struct CreateOnDemandPodRequest {
     pub volume_mount_path: Option<String>,
     pub env: Vec<EnvVar>,
     pub container_registry_auth_id: Option<String>,
+    pub support_public_ip: Option<bool>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Default)]
