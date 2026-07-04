@@ -880,7 +880,6 @@ impl RunpodClient {
                 "name": req.name.unwrap_or_default(),
                 "imageName": req.image_name.unwrap_or_default(),
                 "dockerEntrypoint": req.docker_entrypoint.unwrap_or_default(),
-                "dockerArgs": req.docker_args.unwrap_or_default(),
                 "supportPublicIp": req.support_public_ip.unwrap_or(false),
                 "ports": req.ports,
                 "env": req.env
@@ -902,7 +901,6 @@ impl RunpodClient {
                     "name": req.name.unwrap_or_default(),
                     "imageName": req.image_name.unwrap_or_default(),
                     "dockerEntrypoint": req.docker_entrypoint.unwrap_or_default(),
-                    "dockerArgs": req.docker_args.unwrap_or_default(),
                     "supportPublicIp": req.support_public_ip.unwrap_or(false),
                     "ports": req.ports,
                     "containerRegistryAuthId": req.container_registry_auth_id.unwrap_or_default(),
